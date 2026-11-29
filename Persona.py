@@ -4,3 +4,5 @@ class Persona:
         self.edad=edad
     def mostrar_datos(self):
         print ("nombre: ", self.nombre, "----", "edad: ", self.edad)
+
+

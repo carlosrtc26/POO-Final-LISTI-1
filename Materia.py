@@ -1,16 +1,19 @@
 from Profesor import Profesor
 
+
 class Materia:
-    def __init__(self, nombre_materia, creditos, profesor):
-        if not isinstance (profesor, Profesor):
-            raise ValueError ("el profesor asignado debe ser uno en la base de datos")
-        self.nombre_materia=nombre_materia
-        self.creditos=creditos
-        self.profesor=profesor
-    
+    def __init__(self, clave, nombre, creditos, profesor):
+        if not isinstance(profesor, Profesor):
+            raise ValueError("El profesor asignado debe ser un profesor registrado.")
+        self.clave = clave
+        self.nombre = nombre
+        self.creditos = creditos
+        self.profesor = profesor
+
     def mostrar_datos(self):
         print(
-            f"Materia: {self.nombre_materia} ---- "
+            f"Clave: {self.clave} ---- "
+            f"Materia: {self.nombre} ---- "
             f"Créditos: {self.creditos} ---- "
             f"Profesor: {self.profesor.nombre}"
         )

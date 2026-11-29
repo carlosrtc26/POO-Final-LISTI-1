@@ -9,4 +9,6 @@ class Profesor(Persona):
     
     def mostrar_datos(self):
         super().mostrar_datos()
-        print("Departamento: ", self.departamento, "----", "número de empleado: "
+        print("Departamento: ", self.departamento, "----", "número de empleado:", self.num_empleado, "grado de estudio: ", self.grado)
+
+
