@@ -1,0 +1,136 @@
+from Persona import Persona
+from Escuela import Escuela
+from Alumno import Alumno
+from Profesor import Profesor
+from Materia import Materia
+from Grupo import Grupo
+
+escuela1=Escuela("Universidad Veracruzana")
+
+while True:
+    print("1. Regristrar alumno")
+    print("2. Regristrar profesor")
+    print("3. Crear materia")
+    print("4. Crear grupo")
+    print("5. Incribir alumno en grupo")
+    print("6. Dar de baja a un alumno")
+    print("7. Revisar promedios del grupo")
+    print("8. Mostrar listas")
+    print("0. Salir")
+
+    opcion=input("Elige una opción: ")
+
+    if opcion == "1":
+        print("Registrar alumno")
+        nombre = input("Nombre del alumno: ")
+        edad = int(input("Edad: "))
+        carrera = input("Carrera: ")
+        matricula = input("Matricula: ")
+        promedio = float(input("Promedio: "))
+
+        if 0 <= promedio <= 10:
+            nuevo_alumno = Alumno(nombre, edad, carrera, matricula, promedio)
+            escuela1.agregar_alumno(nuevo_alumno)
+            
+        else:
+            print("El promedio debe estar entre 0 y 10")
+
+    elif opcion == "2":
+        print("Registrar profesor")
+        nombre = input("Nombre del profesor: ")
+        edad = int(input("Edad: "))
+        departamento = input("Departamento: ")
+        num_empleado = int(input("Numero de empleado: "))
+        grado = input("Grado: ")
+
+        nuevo_profesor=Profesor(nombre, edad, departamento, num_empleado, grado)
+        escuela1.agregar_profesor(nuevo_profesor)
+        
+    elif opcion == "3":
+        print("Crear Materia12")
+        num_empleado = input("Nombre de la materia: ")
+        creditos = int(input("Creditos: "))
+        num_empleado = input("Numero de empleado del rofesor: ")
+
+        profesor = escuela1.buscar_profesor(num_empleado)
+
+        if profesor is not None:
+            nueva_materia = Materia(nombre, creditos, profesor)
+            escuela1.agregar_materia(nueva_materia)
+        else:
+            print("No existe un profesor con ese número de empleado")
+
+    elif opcion == "4":
+        print("crear grupo")
+        grupo = int(input("numero de Grupo: "))
+        materia = (input("Materia: "))
+
+        materia = escuela1.buscar_materia(materia)
+
+        if materia is not None:
+            nuevo_grupo = Grupo(grupo, materia)
+            escuela1.agregar_grupo(nuevo_grupo)
+        else:
+            print("No existe esa materia. Primero debes registrarla.")
+
+    elif opcion == "5":
+        print("incribir alumno en grupo")
+        clave = input("clave del grupo: ")
+        grupo = escuela1.buscar_grupo(clave)
+        
+        if grupo is not None:
+            matricula = input("Matricula del alumno: ")
+            alumno = escuela1.buscar_alumno(matricula)
+            
+            if alumno is not None:
+                grupo.inscribir(alumno)
+            else:
+                print("No existe ese alumno")
+                
+        else:
+            print("No existe ese grupo")
+    
+    elif opcion == "6":
+        print("Dar de baja a un alumno")
+        clave=input("Clave del grupo: ")
+        grupo=escuela1.buscar_alumno(clave)
+
+        if alumno is not None:
+            matricula=input("matricula: ")
+            grupo.dar_baja(matricula)
+
+        else:
+            print("No exixte ese grupo")
+
+    
+    elif opcion == "8":
+        print("Mostrar listas")
+
+        while True:
+            print("1. Lista de alumnos")
+            print("2. Lista de profesores")
+            print("3. Lista de materias")
+            print("4. Lista de grupos")
+
+            num=input("Elige una opión: ")
+
+            if num == "1":
+                escuela1.mostrar_alumnos()
+
+            elif num == "2":
+                escuela1.mostrar_profesores()
+
+            elif num == "3":
+                escuela1.mostrar_materias()
+
+            elif num == "4":
+                escuela1.mostrar_grupos()
+
+            break
+            
+    elif opcion == "0":
+        break
+    else:
+
+     print("Opción no válida")
+
